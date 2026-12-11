@@ -1,0 +1,66 @@
+
+
+books = [
+    {"id": 1, "name": "hello world", "author": "sandip", "status": "Available"},
+    {"id": 2, "name": "one man army", "author": "girish", "status": "Available"},
+    {"id": 3, "name": "legend the one", "author": "shantanu", "status": "Available"},
+    {"id": 4, "name": "story of mrinmoy", "author": "mrinmoy", "status": "Available"},
+    {"id": 5, "name": "the madness", "author": "ditartha", "status": "Available"},
+    {"id": 6, "name": "the last soldier", "author": "asmit", "status": "Available"}
+]
+
+while True:
+    print("\n LIBRARY MANAGEMENT SYSTEM ")
+    print("1. Show Books")
+    print("2. Add Book")
+    print("3. Issue Book")
+    print("4. Return Book")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        for book in books:
+            print(book)
+
+    elif choice == 2:
+        id = int(input("Enter Book ID: "))
+        name = input("Enter Book Name: ")
+        author = input("Enter Author: ")
+
+        books.append({
+            "id": id,
+            "name": name,
+            "author": author,
+            "status": "Available"
+        })
+        print("Book Added!")
+
+    elif choice == 3:
+        id = int(input("Enter Book ID: "))
+
+        for book in books:
+            if book["id"] == id:
+                book["status"] = "Issued"
+                print("Book Issued!")
+                break
+        else:
+            print("Book Not Found!")
+
+    elif choice == 4:
+        id = int(input("Enter Book ID: "))
+
+        for book in books:
+            if book["id"] == id:
+                book["status"] = "Available"
+                print("Book Returned!")
+                break
+        else:
+            print("Book Not Found!")
+
+    elif choice == 5:
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice!")
